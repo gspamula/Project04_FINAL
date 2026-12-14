@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BODIS poster</title>
+<!--
+  One poster, two versions.
+    poster.html?v=spie   -> conference version (SPIE Photonics West)
+    poster.html?v=class  -> ADV CS 500 Project 04 version
+  Only the panels marked .only-spie / .only-class change. Everything else is shared.
+  Print size: 44 in x 33 in (inside SPIE's usual 44 x 44 in limit; confirm on the Photonics West author page).
+  Text in [square brackets] on a dashed background is yours to write.
+-->
+<style>
+  @page { size: 44in 33in; margin: 0; }
+  :root{
+    --paper:#f6f1e6; --ink:#1f1c18; --muted:#6b6257; --rule:#d8cfbf; --red:#b23a2b; --card:#fffdf8;
+    --A:#d61f4e; --VA:#2ca02c; --RA:#1f77b4; --HA:#ff7f0e; --KHA:#9467bd;
+    --serif:"Hiragino Mincho ProN","Iowan Old Style","Palatino",serif;
+    --sans:"Helvetica Neue","Hiragino Sans",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:44in;height:33in;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:.6in .7in .5in;display:flex;flex-direction:column;gap:.35in;font-size:25pt;line-height:1.3}
+
+  /* header */
+  header{display:flex;align-items:flex-end;gap:.6in;border-bottom:6pt solid var(--ink);padding-bottom:.3in}
+  .seal{flex:none;width:1.7in;height:1.7in;border:7pt solid var(--red);color:var(--red);display:flex;align-items:center;
+    justify-content:center;font-family:var(--serif);font-size:62pt;line-height:1;transform:rotate(-3deg)}
+  .titles{flex:1}
+  h1{font-family:var(--serif);font-weight:600;font-size:82pt;line-height:1.05;letter-spacing:-.5pt}
+  .authors{margin-top:.18in;font-size:32pt}
+  .authors small{font-size:24pt;color:var(--muted)}
+  .qrs{display:flex;gap:.3in;flex:none}
+  .qr{width:2.1in;text-align:center;font-size:17pt;color:var(--muted)}
+  .qr div{width:2.1in;height:2.1in;border:3pt dashed var(--muted);display:flex;align-items:center;justify-content:center;
+    margin-bottom:.06in;font-size:16pt;padding:.1in}
+
+  /* key numbers strip */
+  .strip{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1fr;gap:.25in;align-items:stretch}
+  .claim{font-family:var(--serif);font-size:38pt;line-height:1.15;display:flex;align-items:center;padding-right:.2in}
+  .claim em{font-style:normal;color:var(--red)}
+  .num{background:var(--ink);color:var(--paper);padding:.18in .25in;display:flex;flex-direction:column;justify-content:center}
+  .num b{font-family:var(--serif);font-size:86pt;line-height:1;font-weight:600}
+  .num span{font-size:21pt;line-height:1.2;margin-top:.06in}
+  .num.red{background:var(--red)}
+
+  /* columns */
+  main{flex:1;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr;gap:.45in;min-height:0}
+  .col{display:flex;flex-direction:column;gap:.3in;min-height:0}
+  section{background:var(--card);border:2pt solid var(--rule);padding:.28in .32in}
+  section.flex{flex:1}
+  h2{font-family:var(--serif);font-weight:600;font-size:40pt;line-height:1.1;margin-bottom:.14in;display:flex;gap:.18in;align-items:baseline}
+  h2 i{font-style:normal;font-family:var(--sans);font-size:22pt;color:var(--red);font-weight:700;letter-spacing:1pt}
+  p+p,p+ul,ul+p{margin-top:.12in}
+  ul{padding-left:.35in} li+li{margin-top:.06in}
+  .muted{color:var(--muted)} .small{font-size:21pt;line-height:1.28}
+  figure img{width:100%;display:block}
+  figcaption{font-size:19pt;color:var(--muted);margin-top:.06in;line-height:1.25}
+  .row{display:flex;gap:.25in;align-items:flex-start}
+  .row>*{flex:1}
+
+  /* five families */
+  .fam{display:grid;grid-template-columns:repeat(5,1fr);gap:.08in;margin-top:.14in;text-align:center;font-size:20pt}
+  .fam div{border-top:8pt solid;padding-top:.05in}
+  .fam b{display:block;font-size:26pt}
+
+  /* pipeline */
+  .pipe{display:flex;align-items:stretch;gap:.1in;margin:.12in 0;font-size:20pt;line-height:1.2}
+  .pipe div{flex:1;border:2.5pt solid var(--ink);padding:.1in;text-align:center;display:flex;align-items:center;justify-content:center}
+  .pipe .arrow{flex:none;border:none;font-size:30pt;padding:0}
+  table{border-collapse:collapse;width:100%;font-size:21pt;margin-top:.1in}
+  td,th{padding:.04in .08in;text-align:right;border-bottom:1.5pt solid var(--rule)}
+  td:first-child,th:first-child{text-align:left}
+  th{font-weight:700}
+
+  /* timeline */
+  .tl{list-style:none;padding:0;position:relative}
+  .tl:before{content:"";position:absolute;left:.12in;top:.15in;bottom:.15in;border-left:4pt solid var(--rule)}
+  .tl li{position:relative;padding-left:.45in;font-size:21pt;line-height:1.25}
+  .tl li+li{margin-top:.13in}
+  .tl li:before{content:"";position:absolute;left:.03in;top:.08in;width:.22in;height:.22in;border-radius:50%;background:var(--paper);border:4pt solid var(--ink)}
+  .tl li.q:before{background:var(--red);border-color:var(--red)}
+  .tl .d{font-weight:700} .tl .qq{font-family:var(--serif);font-style:italic;color:var(--red)}
+
+  .neg{border-left:10pt solid var(--red)}
+  .you{background:repeating-linear-gradient(-45deg,#fff8e8,#fff8e8 10pt,#fbefd4 10pt,#fbefd4 20pt);
+    border:3pt dashed var(--red);padding:.1in .15in;color:#5a3b1c;font-size:21pt;line-height:1.28}
+  .you+.you{margin-top:.1in}
+  footer{display:flex;justify-content:space-between;gap:.5in;font-size:17pt;color:var(--muted);border-top:2pt solid var(--rule);padding-top:.12in}
+
+  body.spie .only-class{display:none!important}
+  body.class .only-spie{display:none!important}
+</style>
+</head>
+<body class="spie">
+<script>
+  const v=new URLSearchParams(location.search).get('v');
+  document.body.className = v==='class' ? 'class' : 'spie';
+</script>
+
+<header>
+  <div class="seal">梵</div>
+  <div class="titles">
+    <h1>Outdoor smartphone imaging of a low-resource script:<br>an annotated Bonji dataset for detection and recognition</h1>
+    <div class="authors">Ganapathi Pamula<sup>1</sup> &nbsp;·&nbsp; Matthew Hayes<sup>2</sup>
+      &nbsp; <small><sup>1</sup>Durham Academy, Durham NC &nbsp; <sup>2</sup>Duke University</small>
+      <span class="only-class"> &nbsp; <small>· ADV CS 500 Project 04 · Mr. Cochran</small></span></div>
+  </div>
+  <div class="qrs">
+    <div class="qr"><div>[QR: BODIS N0.5 on Zenodo]</div>Dataset</div>
+    <div class="qr only-spie"><div>[QR: paper / contact]</div>Paper</div>
+    <div class="qr only-class"><div>[QR: github Project04_FINAL]</div>Code &amp; research log</div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="claim"><span>Once a bonji is <em>found</em>, the model usually reads it right. <em>Finding</em> it on weathered stone is the hard part.</span></div>
+  <div class="num red"><b>90%</b><span>right character, of the 80 it located (72/80)</span></div>
+  <div class="num"><b>49%</b><span>of all 147 test bonji found <i>and</i> read right (1024 px)</span></div>
+  <div class="num"><b>54%</b><span>with overlapping 2×2 tiles (30% at 640 px)</span></div>
+  <div class="num"><b>≤5</b><span>of 167 nearby kanji / kana mistaken for bonji (≤9 with tiles)</span></div>
+</div>
+
+<main>
+  <!-- ============ COLUMN 1: why + the question ============ -->
+  <div class="col">
+    <section>
+      <h2><i>01</i>What are bonji?</h2>
+      <div class="row">
+        <figure style="flex:.9"><img src="figs/gorinto_tiers.jpg" alt="Gorinto with five seed syllables labelled"></figure>
+        <div style="flex:1.1">
+          <p>Sanskrit-derived seed syllables (Siddhaṃ script) carved on Buddhist monuments across Japan. Most visitors cannot read them.</p>
+          <p>A <b>gorintō</b> stacks the five elements, one syllable per stone, earth at the bottom to space at the top.</p>
+        </div>
+      </div>
+      <div class="fam">
+        <div style="border-color:var(--A)"><b>A</b>earth</div>
+        <div style="border-color:var(--VA)"><b>VA</b>water</div>
+        <div style="border-color:var(--RA)"><b>RA</b>fire</div>
+        <div style="border-color:var(--HA)"><b>HA</b>wind</div>
+        <div style="border-color:var(--KHA)"><b>KHA</b>space</div>
+      </div>
+    </section>
+
+    <section class="only-spie">
+      <h2><i>02</i>Not document OCR</h2>
+      <ul>
+        <li>Characters on a distant pagoda fill a tiny part of the frame.</li>
+        <li>Moss, weathering, curved stone and shifting sunlight hide strokes.</li>
+        <li>Kanji, kana and ornament sit right next to the bonji.</li>
+        <li>So the system must <b>detect</b> before it can <b>recognize</b>.</li>
+      </ul>
+      <p class="muted small">Existing bonji OCR works on clean scans of printed or brushed text. No public character-annotated field dataset existed.</p>
+    </section>
+
+    <section class="flex">
+      <h2><i class="only-spie">03</i><i class="only-class">02</i>How the question changed</h2>
+      <ul class="tl">
+        <li><span class="d">Jun 2025</span> Photographed bonji at Gokokuji, Tōji, Enmadō, Toganji and Okunoin. <span class="qq">“Can anyone read these?”</span></li>
+        <li><span class="d">Then</span> First public release, BODIS V0.1, on Zenodo.</li>
+        <li><span class="d">20 Jul 2026</span> Photographed Zentsūji. Annotated in CVAT → <b>N0.5</b>: 132 photos, 618 bonji.</li>
+        <li class="q"><span class="d">13 Oct 2026</span> <span class="qq">“Can a computer tell bonji from not-bonji?”</span> HOG + logistic regression on crops worked. A Faster R-CNN detector found only <b>20 of 194</b>.</li>
+        <li class="q"><span class="d">16 Oct</span> <span class="qq">“Is the hard part reading, or finding?”</span> Narrowed to the five gorintō syllables; YOLO26n at 640 vs 1024 px.</li>
+        <li class="q"><span class="d">17 Oct</span> <span class="qq">“Does more detail help on photos it has never seen?”</span> Held-out test, tiling, weathering augmentation.</li>
+        <li><span class="d">Next</span> <span class="qq">“Can neighbouring bonji fill in the ones it misses?”</span></li>
+      </ul>
+      <p class="you only-class" style="margin-top:.15in">[In your words, 2–3 lines: the moment the question flipped from “reading” to “finding”. What did you see in the 20/194 result that made you change direction?]</p>
+    </section>
+    <section class="only-class flex">
+      <h2>Where the evidence lives</h2>
+      <ul class="small">
+        <li><b>AI_USE_LOG.md</b>: dated entries, Oct 11 → 17</li>
+        <li><b>Project 2 repo</b>: the frozen 20/194 baseline that started this</li>
+        <li><b>experiment_report.md</b>: validation run, 16 Oct</li>
+        <li><b>test_summary.json</b>: every number on this poster</li>
+        <li><b>RESEARCH_LOG.md</b>: [your dated notes and AI conversations]</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ COLUMN 2: data + method ============ -->
+  <div class="col">
+    <section>
+      <h2><i class="only-spie">04</i><i class="only-class">03</i>BODIS dataset</h2>
+      <p><b>B</b>onji <b>O</b>pen <b>D</b>ataset with <b>I</b>mages of <b>S</b>hūji. Unmodified iPhones, handheld, natural light.</p>
+      <figure style="margin-top:.14in"><img src="figs/annotation_examples.jpg" alt="Annotated pillar and gorinto"></figure>
+      <figcaption>CVAT boxes record reading, transliteration, visibility and review status.</figcaption>
+      <table>
+        <tr><th></th><th>photos</th><th>bonji</th><th>non-bonji</th></tr>
+        <tr><td>N0.5 Zentsūji (public)</td><td>132</td><td>618</td><td>1,425</td></tr>
+        <tr><td>Full collection (est.)</td><td>~2,000</td><td>~5,000</td><td></td></tr>
+      </table>
+    </section>
+
+    <section class="flex">
+      <h2><i class="only-spie">05</i><i class="only-class">04</i>Method</h2>
+      <div class="pipe">
+        <div>Phone photo<br>~4000×5700</div><div class="arrow">→</div>
+        <div>Resize to 640 / 1024<br>or 2×2 tiles</div><div class="arrow">→</div>
+        <div>YOLO26n<br>(COCO-pretrained)</div><div class="arrow">→</div>
+        <div>Box + family</div>
+      </div>
+      <ul class="small">
+        <li><b>Five classes:</b> A, VA, RA, HA, KHA, each with its ā / ṃ / ḥ variants. Other bonji masked out.</li>
+        <li><b>Split by monument, not by photo.</b> Every view of one object stays in one partition, so the test never sees a stone it trained on.</li>
+        <li>Train / val / test: <b>328 / 83 / 147</b> characters.</li>
+        <li>60 epochs, AdamW, no flips or rotation (they change the script). Apple M1, 8 GB.</li>
+        <li>Scored at confidence 0.25, IoU 0.50. A hit needs the right box <i>and</i> the right family.</li>
+      </ul>
+      <figure style="margin-top:.14in"><img src="figs/tiling.jpg" alt="Tiling diagram" style="height:6.2in;width:auto;margin:0 auto"></figure>
+      <figcaption>Why resolution matters: shrinking the whole photo leaves a character 57 px wide; one overlapping tile keeps 100 px of stroke.</figcaption>
+    </section>
+  </div>
+
+  <!-- ============ COLUMN 3: results ============ -->
+  <div class="col">
+    <section>
+      <h2><i class="only-spie">06</i><i class="only-class">05</i>Results: 15 unseen monuments, 21 photos</h2>
+      <figure><img src="figs/chart_test_bars.png" alt="Precision, recall and family accuracy for four settings"></figure>
+      <p class="small">Recall climbs with detail: 30% → 49% → 54%. Family accuracy on what was found stays 82–90% throughout. <b>Misses, not mix-ups, are the main error.</b></p>
+    </section>
+    <section>
+      <h2>Size decides detection</h2>
+      <figure><img src="figs/chart_size_recall.png" alt="Recall by character size"></figure>
+      <p class="small">Below 100 px no whole-image model found anything; tiles reached 2 of 10. 1024 px roughly doubles recall at 100–400 px.</p>
+    </section>
+    <section class="flex">
+      <h2>What the misses look like</h2>
+      <figure><img src="figs/test_examples.jpg" alt="Test predictions with misses in red"></figure>
+      <figcaption>Red = missed, yellow = wrong family. Mossy lower stones and distant sotoba are missed; crisp new granite is found.</figcaption>
+    </section>
+  </div>
+
+  <!-- ============ COLUMN 4: surprises + takeaways ============ -->
+  <div class="col">
+    <section class="neg">
+      <h2><i class="only-spie">07</i><i class="only-class">06</i>What didn’t work</h2>
+      <ul class="small">
+        <li><b>Fake weathering hurt.</b> Training with simulated contrast loss, blur, grain and raking-light emboss cut recall from 49% to <b>31%</b>. (That run also early-stopped at epoch 41.) Synthetic damage is not real damage.</li>
+        <li><b>Big characters were missed too.</b> Over 400 px, recall was only 13–33% on test (72–88% on validation). Not yet explained.</li>
+        <li><b>Tiles trade accuracy for coverage:</b> more found, but more wrong-family calls (8 → 17).</li>
+        <li><b>Validation was optimistic.</b> 15 photos, 8 objects; one wall chart held 30 of the 83 characters.</li>
+      </ul>
+    </section>
+
+    <section class="only-spie">
+      <h2><i>08</i>Conclusions</h2>
+      <ul class="small">
+        <li>Outdoor bonji is a <b>detection</b> problem first. That separates it from document bonji OCR.</li>
+        <li>Keeping spatial detail (1024 px, tiles) helps, but cannot restore strokes lost to weathering, low contrast or plants.</li>
+        <li>Neighbouring kanji and kana rarely fool the model.</li>
+      </ul>
+      <h2 style="margin-top:.2in;font-size:32pt">Next</h2>
+      <ul class="small">
+        <li>N1 release with more sites and distant views.</li>
+        <li>Use gorintō order (earth → space) as context to recover missed tiers.</li>
+        <li>Expert review of labels; repeat seeds and splits.</li>
+      </ul>
+    </section>
+
+    <section class="only-class">
+      <h2><i>07</i>What I learned, and limits</h2>
+      <ul class="small">
+        <li>A detector is two jobs: <i>where</i> and <i>what</i>. Scoring them separately showed which one was failing.</li>
+        <li>How you split the data decides whether a number means anything.</li>
+        <li>Limits: 147 test characters, one main site, labels not yet expert-reviewed, five syllables out of hundreds.</li>
+      </ul>
+    </section>
+
+    <section class="only-class flex">
+      <h2><i>08</i>A*, ML, RL and this project</h2>
+      <p class="you"><b>A*:</b> [Your words. Prompt: A* searches with a heuristic that says where to look next. Tiles search the whole photo blindly. Could gorintō order act like a heuristic?]</p>
+      <p class="you"><b>ML:</b> [Your words. Prompt: what did the model learn that you didn’t tell it, and what did it fail to learn?]</p>
+      <p class="you"><b>RL:</b> [Your words. Prompt: an RL agent chases whatever its reward measures. What did choosing recall vs precision as your score change?]</p>
+      <p class="you"><b>My role:</b> [Your words: who should decide how sacred objects are read by machines, and where you fit.]</p>
+    </section>
+
+    <section class="only-class">
+      <h2><i>09</i>AI use, disclosed</h2>
+      <p class="you">[Check each line, then make it specific: OpenAI Codex wrote and ran data-prep, training and evaluation scripts (Oct 11–17), logged in AI_USE_LOG.md. Claude drafted test-set labels that I reviewed, suggested readings in BODIS Annotate, and laid out this poster. I took the photos, set the label rules, chose each next question, and wrote the reflections.]</p>
+    </section>
+
+    <section class="only-spie flex">
+      <h2><i>09</i>Acknowledgments</h2>
+      <p class="small">Zentsūji and Rev. Satō Jōkei for access. Models: Ultralytics YOLO26. Annotation: CVAT. AI coding assistants helped with data preparation and evaluation scripts; all labels, analysis choices and interpretation are the authors’.</p>
+      <p class="small muted" style="margin-top:.12in">BODIS V0.1: doi:10.5281/zenodo.21051724 · BODIS N0.5: [DOI] · CC BY-NC 4.0</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>BODIS · Bonji Open Dataset with Images of Shūji</span>
+  <span class="only-spie">SPIE Photonics West 2027 · [paper number]</span>
+  <span class="only-class">github.com/[you]/Project04_FINAL · README, research log, code</span>
+  <span>Photos with people or names are pixelated.</span>
+</footer>
+</body>
+</html>

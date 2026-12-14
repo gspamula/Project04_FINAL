@@ -1,0 +1,11 @@
+{
+  "_note": "Read-only inputs from the frozen five-family experiment. Nothing in these folders is modified by Project04.",
+  "five_class_root": "/Users/gspamula/Claude/Projects/Bonji ML/Project02_ML_workspace/Project_2_ML/bodis_five_class",
+  "annotations": "data/annotations.csv",
+  "images": "data/images.csv",
+  "split_manifest": "split_manifest.csv",
+  "test_gt": "test_set/cvat_v2_reviewed/gt_reviewed.csv",
+  "test_images": "test_set/images",
+  "test_yolo_predictions": "results/test/predictions_1024_plain.csv",
+  "val_yolo_events": "results/exp_b_1024/val/matched_events.csv"
+}

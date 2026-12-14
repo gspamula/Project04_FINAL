@@ -1,0 +1,27 @@
+PASS	A1_counts_match_spie_experiment	0.0s	2026-12-09 00:01	train/val/test = 328/83/147; train+val families = A99 VA82 RA68 HA83 KHA79
+PASS	A2_every_crop_file_exists_and_opens	1.7s	2026-12-09 00:01	697 crops open, all square to within 1 px (rounding)
+PASS	A3_no_monument_or_photo_shared_between_splits	0.0s	2026-12-09 00:01	monuments train/val/test = 31/8/15, no overlap
+PASS	A4_no_identical_source_photos_across_splits	1.1s	2026-12-09 00:01	76 train/val photos vs 21 test photos: no identical files
+PASS	A5_no_near_duplicate_crops_across_splits	1.3s	2026-12-09 00:01	147 test x 411 train/val crops: 1 hash look-alike(s), pixel correlation 0.85 (duplicate would be > 0.9)
+PASS	A6_labels_and_classes	1.3s	2026-12-09 00:01	every human-box crop has one of the 5 labels
+PASS	A7_crop_size_matches_annotation_box	0.0s	2026-12-09 00:01	558 crops: size and label match the source annotation
+PASS	A8_crop_pixels_match_source_photo	0.6s	2026-12-09 00:01	6 random crops re-cut from source photos: identical pixels
+PASS	B1_transforms_shape_and_no_flips	0.9s	2026-12-09 00:01	train pipeline: RandomResizedCrop, RandomRotation, ColorJitter, RandomApply, ToTensor, Normalize; eval deterministic
+PASS	C1_readers_build_with_5_outputs_and_grads	6.5s	2026-12-09 00:01	yolo26n_cls 1.5M, resnet50 23.5M, convnext_t 27.8M, convnext_t22k 27.8M
+PASS	C2_pretrained_backbone_loaded_not_random	2.9s	2026-12-09 00:01	backbones identical across builds; only the new head is random
+PASS	C3_pretrained_features_are_meaningful	9.6s	2026-12-09 00:01	yolo26n_cls same 0.95 > different 0.80; resnet50 same 0.81 > different 0.70; convnext_t same 0.67 > different 0.63; convnext_t22k same 0.81 > different 0.71
+PASS	D1_each_reader_can_memorise_10_crops	758.4s	2026-12-09 00:01	yolo26n_cls loss 1.77->0.000, acc 100%; resnet50 loss 1.60->0.000, acc 100%; convnext_t loss 1.57->0.001, acc 100%; convnext_t22k loss 1.65->0.000, acc 100%
+PASS	D2_same_seed_same_result_on_cpu	3.4s	2026-12-09 00:01	two runs, seed 0: identical losses 1.76599, 0.05322
+PASS	D3_predict_returns_probabilities_in_order	1.2s	2026-12-09 00:01	83 val crops, rows sum to 1, order stable across batch sizes
+PASS	D4_train_reader_cli_end_to_end	6.4s	2026-12-09 00:01	2-epoch CPU run wrote summary.json + predictions_val.csv; no test predictions
+PASS	E1_selection_picks_best_validation_lr	0.1s	2026-12-09 00:01	highest mean validation accuracy wins; exact ties go to lower log-loss
+PASS	F1_final_runs_refuses_without_complete_tuning	0.9s	2026-12-09 00:01	exits before training when selected.json is missing readers
+PASS	G1_evaluation_math_with_known_answers	1.3s	2026-12-09 00:01	perfect/always-wrong/A-only/3-of-5-seeds readers give exactly the expected numbers; figures written
+PASS	G2_bootstrap_resamples_monuments_and_is_paired	0.1s	2026-12-09 00:01	paired draws; monument-level spread 0.15
+PASS	H1_only_final_runs_and_evaluate_touch_test	0.0s	2026-12-09 00:01	files mentioning the test split: evaluate.py, final_runs.py, make_crops.py, order.py (train_reader only when --eval test is passed; order.py only in its test step)
+PASS	I1_astar_matches_brute_force	1.2s	2026-12-09 00:01	400 random columns (1-6 boxes, all LAMBDAs): A* cost == brute-force cost every time
+PASS	I2_order_correction_known_cases	0.0s	2026-12-09 00:01	LAMBDA 0 = reader alone; hard LAMBDA fixes A,A -> VA,A; confident reader kept; ordered column untouched
+PASS	I3_columns_use_position_only	0.0s	2026-12-09 00:01	grouping takes boxes only (no labels); train neighbours in tier order: 96.7% of 184 pairs
+PASS	I4_order_test_step_refuses_without_validation_choice	0.0s	2026-12-09 00:01	order.py test exits unless LAMBDA was chosen on validation first
+
+25 passed, 0 failed (latest result of each test)

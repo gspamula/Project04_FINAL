@@ -1,0 +1,19 @@
+# Photos, crops and downloaded datasets stay local (BODIS access is restricted by the temples' request).
+data/
+*.pt
+*.pth
+*.npz
+__pycache__/
+.venv*/
+.idea/workspace.xml
+.DS_Store
+
+# Anything that shows photos of the stones stays local.
+*.pptx
+presentation/backups/
+poster/*.pdf
+poster/preview_*.png
+poster/figs/*.jpg
+
+# Points at another local project.
+.idea/vcs.xml

@@ -1,0 +1,118 @@
+{
+ "selected": {
+  "lam": {
+   "yolo26n_cls": 1000000.0,
+   "resnet50": 1000000.0,
+   "convnext_t": 1000000.0,
+   "convnext_t22k": 1000000.0
+  },
+  "x_tol": 0.5,
+  "y_gap": 2.0,
+  "lambdas": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   1000000.0
+  ],
+  "val_columns": {
+   "crops": 83,
+   "columns": 40,
+   "columns_2plus": 17,
+   "crops_in_columns_2plus": 60
+  }
+ },
+ "test_columns": {
+  "crops": 147,
+  "columns": 76,
+  "columns_2plus": 44,
+  "crops_in_columns_2plus": 115
+ },
+ "results": [
+  {
+   "reader": "yolo26n_cls",
+   "lam": "hard",
+   "acc_alone": 0.7946,
+   "acc_order": 0.8748,
+   "diff": 0.0803,
+   "diff_ci95_low": 0.0464,
+   "diff_ci95_high": 0.1079,
+   "share_draws_le_0": 0.0,
+   "labels_changed_5_seeds": 72,
+   "A_alone": 0.984,
+   "A_order": 0.984,
+   "VA_alone": 0.5533,
+   "VA_order": 0.6133,
+   "RA_alone": 0.8077,
+   "RA_order": 0.8615,
+   "HA_alone": 0.82,
+   "HA_order": 0.9533,
+   "KHA_alone": 0.8333,
+   "KHA_order": 0.9611
+  },
+  {
+   "reader": "resnet50",
+   "lam": "hard",
+   "acc_alone": 0.7891,
+   "acc_order": 0.8639,
+   "diff": 0.0748,
+   "diff_ci95_low": 0.0503,
+   "diff_ci95_high": 0.1,
+   "share_draws_le_0": 0.0,
+   "labels_changed_5_seeds": 80,
+   "A_alone": 0.936,
+   "A_order": 0.96,
+   "VA_alone": 0.5933,
+   "VA_order": 0.6133,
+   "RA_alone": 0.8769,
+   "RA_order": 0.8692,
+   "HA_alone": 0.8,
+   "HA_order": 0.9267,
+   "KHA_alone": 0.7778,
+   "KHA_order": 0.95
+  },
+  {
+   "reader": "convnext_t",
+   "lam": "hard",
+   "acc_alone": 0.8068,
+   "acc_order": 0.8898,
+   "diff": 0.083,
+   "diff_ci95_low": 0.0538,
+   "diff_ci95_high": 0.1094,
+   "share_draws_le_0": 0.0,
+   "labels_changed_5_seeds": 85,
+   "A_alone": 1.0,
+   "A_order": 1.0,
+   "VA_alone": 0.5333,
+   "VA_order": 0.6133,
+   "RA_alone": 0.8385,
+   "RA_order": 0.8846,
+   "HA_alone": 0.8,
+   "HA_order": 0.9533,
+   "KHA_alone": 0.8833,
+   "KHA_order": 0.9944
+  },
+  {
+   "reader": "convnext_t22k",
+   "lam": "hard",
+   "acc_alone": 0.785,
+   "acc_order": 0.8789,
+   "diff": 0.0939,
+   "diff_ci95_low": 0.0562,
+   "diff_ci95_high": 0.1221,
+   "share_draws_le_0": 0.0,
+   "labels_changed_5_seeds": 95,
+   "A_alone": 1.0,
+   "A_order": 1.0,
+   "VA_alone": 0.5467,
+   "VA_order": 0.6067,
+   "RA_alone": 0.8308,
+   "RA_order": 0.9231,
+   "HA_alone": 0.8333,
+   "HA_order": 0.9333,
+   "KHA_alone": 0.7611,
+   "KHA_order": 0.9444
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "yolo26n_cls": {
+  "lr": 0.001,
+  "size": 224,
+  "epochs": 30
+ },
+ "resnet50": {
+  "lr": 0.001,
+  "size": 224,
+  "epochs": 30
+ },
+ "convnext_t": {
+  "lr": 0.0003,
+  "size": 224,
+  "epochs": 30
+ },
+ "convnext_t22k": {
+  "lr": 0.0003,
+  "size": 224,
+  "epochs": 30
+ }
+}

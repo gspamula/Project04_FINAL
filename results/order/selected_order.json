@@ -1,0 +1,24 @@
+{
+ "lam": {
+  "yolo26n_cls": 1000000.0,
+  "resnet50": 1000000.0,
+  "convnext_t": 1000000.0,
+  "convnext_t22k": 1000000.0
+ },
+ "x_tol": 0.5,
+ "y_gap": 2.0,
+ "lambdas": [
+  0.0,
+  0.5,
+  1.0,
+  2.0,
+  4.0,
+  1000000.0
+ ],
+ "val_columns": {
+  "crops": 83,
+  "columns": 40,
+  "columns_2plus": 17,
+  "crops_in_columns_2plus": 60
+ }
+}

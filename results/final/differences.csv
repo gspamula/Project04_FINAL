@@ -1,0 +1,5 @@
+comparison,observed,ci95_low,ci95_high,share_of_draws_le_0
+ResNet-50 minus YOLO26n-cls (baseline),-0.0054,-0.0581,0.0325,0.5999
+ConvNeXt-Tiny (1k) minus YOLO26n-cls (baseline),0.0122,-0.0333,0.0558,0.3103
+ConvNeXt-Tiny (1k) minus ResNet-50,0.0177,-0.0292,0.0734,0.2457
+ConvNeXt-Tiny (22k) minus ConvNeXt-Tiny (1k),-0.0218,-0.0473,0.0018,0.966
