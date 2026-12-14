@@ -538,9 +538,7 @@ bullets(s, 4.8, 1.15, 4.75, 4.1, ["Claude (Anthropic), in Claude Code, wrote and
 s.text(0.5, 5.35, 9.0, 0.5, [para([R("github.com/gspamula/Project04_FINAL", 16, OR)], align="ctr", size=16)])
 s.notes = """Everything is in the GitHub repo. The README covers the question, how to run it, the methods and the results. RESEARCH_LOG.md is my dated research trail: every AI conversation summarized, with the decisions I made.
 
-I used Claude, Anthropic's AI assistant, through Claude Code. It wrote and ran code with me, searched for datasets and related work, and drafted the log entries. The decisions were mine: narrowing to identification, dropping Brahmi and detection, keeping YOLO as the baseline, adding the 22k model, and widening the learning-rate search. Every photo and annotation is my own fieldwork.
-
-[Only say the repo is public and Mr. Cochran is a collaborator once that's true.]"""
+I used Claude, Anthropic's AI assistant, through Claude Code. It wrote and ran code with me, searched for datasets and related work, and drafted the log entries. The decisions were mine: narrowing to identification, dropping Brahmi and detection, keeping YOLO as the baseline, adding the 22k model, and widening the learning-rate search. Every photo and annotation is my own fieldwork."""
 
 deck.save(str(OUT))
 print("wrote", OUT, len(deck.slides), "slides")
