@@ -84,7 +84,9 @@ All four go through the same training loop: 30 epochs at 224 px with small tilt,
 
 Boxes in a photo are grouped into columns by position alone. In each column A* searches for the set of labels with the lowest cost:
 
-$$\text{cost} = \sum_{\text{boxes}} -\log p(\text{label}) \; + \; \lambda \times (\text{neighbouring pairs out of order})$$
+```math
+\text{cost} = \sum_{\text{boxes}} -\log p(\text{label}) + \lambda \cdot (\text{neighbouring pairs out of order})
+```
 
 The estimate of the remaining cost is each remaining box's cheapest option, which never overestimates, so A* returns the best labelling. A test compares it with trying every labelling on 400 random columns. The value of λ was chosen on validation, and the strict order won.
 
