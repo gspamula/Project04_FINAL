@@ -10,6 +10,7 @@ __pycache__/
 
 # Anything that shows photos of the stones stays local.
 *.pptx
+!presentation/Project04_Reading_Bonji.pptx
 presentation/backups/
 poster/*.pdf
 poster/preview_*.png

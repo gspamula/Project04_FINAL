@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/search-A*-E0823D" alt="A* search">
   <img src="https://img.shields.io/badge/best%20test%20accuracy-89.0%25-2E7D32" alt="Best test accuracy 89.0%">
   <img src="https://img.shields.io/badge/smoke%20tests-25%2F25-2E7D32" alt="25 of 25 smoke tests pass">
-  <img src="https://img.shields.io/badge/photos-not%20included-6B6B6B" alt="Photos not included">
+  <img src="https://img.shields.io/badge/dataset-not%20included-6B6B6B" alt="Dataset not included">
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
   <img src="docs/demo.gif" alt="The demo fixing a column of five boxes, with two cases where the order step misses" width="100%">
 </p>
 
-The demo runs on validation columns only, with ConvNeXt-Tiny. It fixes a column of five (KHA A A A A becomes KHA HA RA VA A) and also shows two columns it gets wrong, where the real letters do not follow the usual order. [Full PyCharm recording](presentation/media/astar_demo.mp4).
+The demo runs on validation columns only, with ConvNeXt-Tiny. It fixes a column of five (KHA A A A A becomes KHA HA RA VA A) and also shows two columns it gets wrong, where the real letters do not follow the usual order. [Full PyCharm recording](presentation/media/astar_demo.mp4) · [Slides (.pptx)](presentation/Project04_Reading_Bonji.pptx).
 
 ## The question
 
@@ -103,7 +103,7 @@ The estimate of the remaining cost is each remaining box's cheapest option, whic
 The split is by physical monument, so no stone appears in two splits. The test set is 21 unreleased photos from Okunoin and the Tokyo area. Every photo and annotation is my own fieldwork.
 
 > [!NOTE]
-> Access to the photos is restricted at the temples' request, so **no photos or crops are in this repository**. The code, the settings and the predictions for each crop are.
+> Access to the photos is restricted at the temples' request, so **the dataset and crops are not in this repository**. The slides show a few example photos. The code, the settings and the predictions for each crop are here.
 
 ## Results
 
@@ -203,7 +203,7 @@ Project04_FINAL/
 ├── results/         tables, charts, logs and predictions for each crop
 ├── config/          paths to the inputs
 ├── docs/            banner and demo for this page
-├── presentation/    slide builder and demo recording
+├── presentation/    slides, slide builder and demo recording
 ├── poster/          poster source and charts
 ├── PROJECT_PLAN.md  the plan
 └── RESEARCH_LOG.md  dated record of how the question changed
